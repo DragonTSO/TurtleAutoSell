@@ -1,0 +1,44 @@
+# TurtleAutoSell - Messages
+# Tất cả thông báo gửi tới người chơi.
+# Hỗ trợ color codes dùng '&', ví dụ: &a = xanh, &c = đỏ, &e = vàng
+#
+# Placeholders:
+#   {amount}  - số lượng item
+#   {item}    - tên item đã format
+#   {price}   - tổng tiền
+#   {mode}    - chế độ hiện tại (Blacklist/Whitelist)
+#   {player}  - tên người chơi
+#   {filter}  - từ khóa tìm kiếm
+
+prefix: "&8[&6AutoSell&8] "
+
+# Khi bán item tự động
+sold: "&aBán &e{amount}x {item} &avới giá &6${price}"
+
+# Chuyển chế độ Blacklist/Whitelist
+mode-switched: "&7Chế độ: &e{mode}"
+
+# Reload config (admin)
+reloaded: "&aCấu hình đã được tải lại (bao gồm scheduled commands)."
+
+# Không có quyền
+no-permission: "&cBạn không có quyền dùng lệnh này."
+
+# Chỉ dành cho người chơi (console gõ lệnh)
+player-only: "&cChỉ người chơi mới dùng được lệnh này."
+
+# GUI: thêm/xóa item
+item-added: "&7Đã &athêm vào &flist: &e{item}"
+item-removed: "&7Đã &cxóa khỏi &flist: &e{item}"
+
+# GUI: xóa item từ My List view
+item-removed-list: "&cĐã xóa &f{item} &ckhỏi danh sách"
+
+# Search
+search-prompt: "&bNhập tên item vào &echat &b(hoặc bỏ qua để hủy):"
+
+# Help
+help-header: "&7Cách dùng:"
+help-open: "&f/autosell &7- Mở GUI auto-sell"
+help-mode: "&f/autosell mode &7- Chuyển Blacklist/Whitelist"
+help-reload: "&f/autosell reload &7- Tải lại cấu hình (admin)"

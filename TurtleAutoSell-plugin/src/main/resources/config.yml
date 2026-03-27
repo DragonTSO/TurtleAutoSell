@@ -1,0 +1,69 @@
+# TurtleAutoSell Configuration
+
+economy: vault
+sell-multiplier: 1.0
+pearlworth-hook: true
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Scheduled Commands
+#
+# Mỗi task có:
+#   interval:           Số giây giữa mỗi lần chạy
+#   countdown:          Bắt đầu đếm ngược actionbar + countdown-commands từ X giây
+#   warnings:           Map: mốc giây → command chạy tại mốc đó
+#   countdown-commands: Command chạy MỖI GIÂY trong countdown (placeholder {time})
+#   commands:           Lệnh chính khi hết interval (countdown = 0)
+#   post-commands:      Lệnh chạy SAU KHI lệnh chính đã hoàn thành
+#   bossbar:            Thanh BossBar hiện cooldown
+# ──────────────────────────────────────────────────────────────────────────────
+scheduled-commands:
+  enabled: true
+  tasks:
+    announce:
+      interval: 60
+      countdown: 10
+
+      # Warnings: chạy command riêng tại mỗi mốc
+      warnings:
+        60:
+          - "broadcast &cPVP&fArena &fsẽ được reset sau &c60 giây&e!"
+        30:
+          - "broadcast &cPVP&fArena &fsẽ được reset sau &c&l30 giây&c!"
+
+      # Countdown commands: chạy MỖI GIÂY từ 10s → 0s
+      # Placeholder {time} = số giây còn lại
+      countdown-commands:
+        - "broadcast &cPVP&fArena &fsẽ được reset sau &c&l{time} giây&c!"
+
+      # BossBar
+      bossbar:
+        enabled: true
+        title: "&e&lAutoSell &7- Lệnh tiếp theo trong &f{time}s"
+        color: RED
+        style: SOLID
+
+      # Lệnh chính: chạy khi countdown hết
+      commands:
+        - "gaia revert pvp"
+
+      # Post-commands: chạy SAU lệnh chính
+      post-commands:
+        - "broadcast &cPVP&fArena &eđã reset thành công!"
+
+    # Ví dụ 2:
+    # hourly-bonus:
+    #   interval: 3600
+    #   countdown: 10
+    #   warnings:
+    #     60:
+    #       - "broadcast &cCòn 1 phút!"
+    #     30:
+    #       - "broadcast &c&l30 giây nữa!"
+    #   countdown-commands:
+    #     - "title @a actionbar {\"text\":\"§e§lBonus trong {time}s\"}"
+    #   commands:
+    #     - "eco give @a 100"
+    #   post-commands:
+    #     - "broadcast &a&lBonus 100$ đã phát xong!"
+
+debug: false

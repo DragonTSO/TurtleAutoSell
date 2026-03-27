@@ -1,0 +1,23 @@
+name: TurtleAutoSell
+version: ${project.version}
+main: com.dragondirt.turtleautosell.TurtleAutoSellPlugin
+api-version: '1.21'
+depend: [Vault]
+softdepend: [TurtleCore, PearlWorth]
+folia-supported: true
+description: Auto-sell plugin – tự động bán item khi nhặt dựa vào danh sách Blacklist/Whitelist
+
+commands:
+  autosell:
+    description: Mở GUI cấu hình auto-sell
+    usage: /autosell [mode|reload]
+    permission: turtleautosell.use
+    aliases: [as, sell]
+
+permissions:
+  turtleautosell.use:
+    description: Dùng lệnh /autosell và mở GUI
+    default: true
+  turtleautosell.admin:
+    description: Quyền admin – /autosell reload
+    default: op
